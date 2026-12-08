@@ -16,6 +16,29 @@ import lightImage from "../../public/hero/light.jpg";
 import liveStreamImage from "../../public/hero/live-stream.jpg";
 import appLaptopImage from "../../public/app/laptop.jpg";
 import appPhoneImage from "../../public/app/phone.jpg";
+import storyExperienceImage from "../../public/stories/experience-god.jpg";
+import storyGodBroughtImage from "../../public/stories/god-brought-me.jpg";
+import storyStepByStepImage from "../../public/stories/step-by-step.jpg";
+import { VideoPreview } from "@/components/video-preview";
+
+// Testimony videos from tjc.org's "Our Stories" (YouTube thumbnails).
+const stories = [
+  {
+    title: "God Brought Me to the True Jesus Church",
+    youtubeId: "56rklXnhHeU",
+    thumbnail: storyGodBroughtImage,
+  },
+  {
+    title: "God Led Me Step by Step",
+    youtubeId: "-qfH99MSKx0",
+    thumbnail: storyStepByStepImage,
+  },
+  {
+    title: "Yearning to Personally Experience God",
+    youtubeId: "8_V8ZhSYDD8",
+    thumbnail: storyExperienceImage,
+  },
+];
 
 type Belief = {
   label: string;
@@ -216,11 +239,12 @@ export default function Home() {
           <div className="mx-auto max-w-6xl px-4 py-16">
             <div className="text-center">
               <h2 className="font-heading text-3xl font-bold">
-                Welcome to the True Jesus Church
+                Welcome to the True Jesus Church in the Philippines
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-muted">
                 The True Jesus Church was established by the Lord Jesus Christ
-                through the Holy Spirit.
+                through the Holy Spirit. In the Philippines, we gather to
+                worship, study the Bible and share the gospel.
               </p>
             </div>
             <ul className="mt-12 space-y-12 md:space-y-16">
@@ -267,7 +291,7 @@ export default function Home() {
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-2">
             <div>
               <p className="text-sm font-semibold uppercase tracking-wider text-brand">
-                The TJC App
+                The TJC Philippines App
               </p>
               <h2 className="mt-2 font-heading text-3xl font-bold">
                 Grow in faith, wherever you are
@@ -311,7 +335,7 @@ export default function Home() {
                   <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-white">
                     <Image
                       src={appLaptopImage}
-                      alt="The Bible reader in the TJC app, open at John 3"
+                      alt="The Bible reader in the TJC Philippines app, open at John 3"
                       fill
                       sizes="(min-width: 1024px) 500px, 85vw"
                       placeholder="blur"
@@ -327,7 +351,7 @@ export default function Home() {
                 <div className="relative aspect-[390/844] overflow-hidden rounded-[1.4rem] bg-white">
                   <Image
                     src={appPhoneImage}
-                    alt="The TJC app home screen on a phone"
+                    alt="The TJC Philippines app home screen on a phone"
                     fill
                     sizes="(min-width: 1024px) 170px, 30vw"
                     placeholder="blur"
@@ -335,6 +359,41 @@ export default function Home() {
                   />
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-brand-light">
+          <div className="mx-auto max-w-6xl px-4 py-16">
+            <div className="text-center">
+              <h2 className="font-heading text-3xl font-bold">Our Stories</h2>
+              <p className="mx-auto mt-4 max-w-2xl text-muted">
+                Hear how God has worked in the lives of believers.
+              </p>
+            </div>
+            <ul className="mt-10 grid gap-8 md:grid-cols-3">
+              {stories.map((s) => (
+                <li key={s.youtubeId}>
+                  <VideoPreview
+                    youtubeId={s.youtubeId}
+                    title={s.title}
+                    thumbnail={s.thumbnail}
+                  />
+                  <h3 className="mt-4 font-heading text-lg font-bold">
+                    {s.title}
+                  </h3>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 text-center">
+              <a
+                href="https://tjc.org/our-stories/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block rounded-md bg-brand px-8 py-3 font-semibold text-white hover:bg-brand-dark"
+              >
+                Watch More Stories
+              </a>
             </div>
           </div>
         </section>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { VersionSwitcher } from "@/components/bible/version-switcher";
@@ -20,7 +21,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const version = await resolveVersion(props.params);
 
   return {
-    title: `Bible (${version.abbreviation}) · True Jesus Church`,
+    title: `Bible (${version.abbreviation}) · ${SITE_NAME}`,
   };
 }
 

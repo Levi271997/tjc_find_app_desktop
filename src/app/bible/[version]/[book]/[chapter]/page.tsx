@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -39,7 +40,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { version, book, chapter } = await resolveChapter(props.params);
 
   return {
-    title: `${book.name} ${chapter} (${version.abbreviation}) · Bible · True Jesus Church`,
+    title: `${book.name} ${chapter} (${version.abbreviation}) · Bible · ${SITE_NAME}`,
   };
 }
 

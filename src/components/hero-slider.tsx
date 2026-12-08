@@ -1,6 +1,7 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
+import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -45,7 +46,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
     >
-      <h1 className="sr-only">True Jesus Church</h1>
+      <h1 className="sr-only">{SITE_NAME}</h1>
 
       {/* Stacked slides; the first sets the height, the rest overlay it. */}
       <div className="grid">

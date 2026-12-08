@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { SITE_NAME } from "@/lib/site";
 import { LoginForm } from "@/components/login-form";
 
 export const metadata = {
-  title: "Login | True Jesus Church",
+  title: `Login | ${SITE_NAME}`,
 };
 
 export default function LoginPage() {
