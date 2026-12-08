@@ -14,6 +14,8 @@ import boatImage from "../../public/hero/boat.jpg";
 import communityImage from "../../public/hero/community.jpg";
 import lightImage from "../../public/hero/light.jpg";
 import liveStreamImage from "../../public/hero/live-stream.jpg";
+import appLaptopImage from "../../public/app/laptop.jpg";
+import appPhoneImage from "../../public/app/phone.jpg";
 
 type Belief = {
   label: string;
@@ -78,6 +80,54 @@ const beliefs: Belief[] = [
     href: `${BELIEFS_URL}#footwashing`,
     image: footwashingImage,
     imageAlt: "Water poured over a person's foot into a basin",
+  },
+];
+
+// What people can do in the app. Each icon is a 24x24 outline drawing.
+const appFeatures = [
+  {
+    title: "Read or watch the Scriptures",
+    text: "Read the Bible in the KJV, NIV or NASB, or watch video teachings on God's word.",
+    icon: (
+      <path d="M12 6.5C10.5 5.3 8.3 4.5 5.5 4.5H3v14h2.5c2.8 0 5 .8 6.5 2 1.5-1.2 3.7-2 6.5-2H21v-14h-2.5c-2.8 0-5 .8-6.5 2zm0 0v14" />
+    ),
+  },
+  {
+    title: "Hear testimonies",
+    text: "Listen to how God has worked in the lives of believers around the world.",
+    icon: <path d="M4 5h16v11H9l-5 4V5zm4 4.5h8m-8 3h5" />,
+  },
+  {
+    title: "Connect with other believers",
+    text: "Share fellowship, encouragement and prayer with brothers and sisters in Christ.",
+    icon: (
+      <>
+        <circle cx="9" cy="8" r="3" />
+        <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+        <circle cx="17" cy="9" r="2.5" />
+        <path d="M17 14c2.4 0 4 2.2 4 5" />
+      </>
+    ),
+  },
+  {
+    title: "Connect with truth seekers",
+    text: "Meet others who are searching for the truth and explore the Bible together.",
+    icon: (
+      <>
+        <circle cx="11" cy="11" r="6" />
+        <path d="M20 20l-4.5-4.5" />
+      </>
+    ),
+  },
+  {
+    title: "Find ordained ministers near you",
+    text: "Reach ordained ministers in your area to ask questions, study the Bible or arrange baptism.",
+    icon: (
+      <>
+        <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </>
+    ),
   },
 ];
 
@@ -210,6 +260,82 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section>
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 lg:grid-cols-2">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-wider text-brand">
+                The TJC App
+              </p>
+              <h2 className="mt-2 font-heading text-3xl font-bold">
+                Grow in faith, wherever you are
+              </h2>
+              <p className="mt-4 text-muted">
+                Everything you need is in one app, on your phone or your
+                computer.
+              </p>
+              <ul className="mt-8 space-y-6">
+                {appFeatures.map((f) => (
+                  <li key={f.title} className="flex gap-4">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="size-6"
+                        aria-hidden="true"
+                      >
+                        {f.icon}
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 className="font-heading text-lg font-bold">
+                        {f.title}
+                      </h3>
+                      <p className="mt-1 text-muted">{f.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Laptop and phone frames drawn in CSS around real app screenshots. */}
+            <div className="relative mx-auto w-full max-w-xl pb-8">
+              <div className="w-[88%]">
+                <div className="rounded-t-xl bg-navy p-2 pb-3 shadow-lg">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-sm bg-white">
+                    <Image
+                      src={appLaptopImage}
+                      alt="The Bible reader in the TJC app, open at John 3"
+                      fill
+                      sizes="(min-width: 1024px) 500px, 85vw"
+                      placeholder="blur"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </div>
+                <div className="relative -mx-[6%] h-3.5 rounded-b-xl bg-linear-to-b from-gray-300 to-gray-400 shadow-md">
+                  <div className="mx-auto h-1.5 w-1/6 rounded-b-md bg-gray-400" />
+                </div>
+              </div>
+              <div className="absolute right-0 bottom-0 w-[30%] rounded-[1.75rem] bg-navy p-1.5 shadow-2xl">
+                <div className="relative aspect-[390/844] overflow-hidden rounded-[1.4rem] bg-white">
+                  <Image
+                    src={appPhoneImage}
+                    alt="The TJC app home screen on a phone"
+                    fill
+                    sizes="(min-width: 1024px) 170px, 30vw"
+                    placeholder="blur"
+                    className="object-cover object-top"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </main>
